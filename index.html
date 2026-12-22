@@ -163,6 +163,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const ICONS = {
+    frayer: '<svg viewBox="0 0 40 40"><g fill="#fff"><rect x="4" y="4" width="15" height="15" rx="2"/><rect x="21" y="4" width="15" height="15" rx="2"/><rect x="4" y="21" width="15" height="15" rx="2"/><rect x="21" y="21" width="15" height="15" rx="2"/></g><circle cx="20" cy="20" r="6" fill="#ffd34d"/></svg>',
     vmole: '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="35" rx="14" ry="4" fill="#3d2414"/><path d="M10 35 C10 23 14 18 20 18 C26 18 30 23 30 35 Z" fill="#9b6744"/><circle cx="16.5" cy="25" r="1.6" fill="#1d1410"/><circle cx="23.5" cy="25" r="1.6" fill="#1d1410"/><ellipse cx="20" cy="28.5" rx="2.6" ry="1.9" fill="#f28da0"/><rect x="6" y="5" width="28" height="11" rx="2.5" fill="#fff"/><text x="20" y="13.5" text-anchor="middle" font-family="Arial" font-weight="900" font-size="7.5" fill="#1d1410">word</text></svg>',
     mtug: '<svg viewBox="0 0 40 40"><path d="M3 21 H37" stroke="#c8935a" stroke-width="3.5" stroke-linecap="round"/><rect x="18" y="16" width="4" height="10" rx="1.5" fill="#FFD43B"/><circle cx="8" cy="11" r="3.2" fill="#fff"/><path d="M8 14 L10 21 L6 33 M10 21 L13 33" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="32" cy="11" r="3.2" fill="#fff"/><path d="M32 14 L30 21 L34 33 M30 21 L27 33" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
     mole: '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="34" rx="15" ry="4.5" fill="#3d2414"/><path d="M9 34 C9 20 13 14 20 14 C27 14 31 20 31 34 Z" fill="#9b6744"/><circle cx="16" cy="22" r="1.8" fill="#1d1410"/><circle cx="24" cy="22" r="1.8" fill="#1d1410"/><ellipse cx="20" cy="26" rx="3" ry="2.2" fill="#f28da0"/><rect x="12" y="4" width="16" height="9" rx="2" fill="#fff"/><text x="20" y="11.5" text-anchor="middle" font-family="Arial" font-weight="900" font-size="7.5" fill="#1d1410">12</text></svg>',
@@ -318,11 +319,30 @@
         <div><h3>Play</h3><ol><li>The guesser sits with their back to the screen. Click <b>Show the word</b> (or press <kbd>Space</kbd>). The word and its picture appear, and the timer starts.</li><li>Everyone else gives clues without saying, signing or spelling the word.</li><li>Click <b>Got it!</b> (<kbd>G</kbd>) when the guesser says it; they get the points. <b>New word</b> (<kbd>N</kbd>) swaps in a different word. When time runs out, the screen flashes and says <b>Time's up!</b></li><li>Then click the person who gave the best clue to give them points, or <b>No clue points</b>. <b>Next guesser</b> moves the hot seat to the next player.</li></ol></div>
         <div><h3>Good to know</h3><p>Use the <b>+</b> and <b>−</b> buttons on the scoreboard to adjust any score, and <b>Undo</b> (<kbd>U</kbd>) to take back the last change. Choose a different guesser from the <b>Change</b> menu before showing the word.</p><p style="margin-top:8px">Each built-in word has one candidate photo: the main photo from a hand-picked Wikipedia article (free to use, with the photographer credited). No photo is shown to students until a teacher approves it. To share your approvals with every teacher, click <b>Download approved list for the website</b> in Review photos and upload <b>guess-photos.json</b> to the GitHub repo next to guess.html. Photos need the internet and load on the website version of the hub, not inside Claude. Words about people, jobs, feelings and actions never get an automatic photo. Click <b>Hide photo</b> on any word card to reject that photo.</p></div>`
     },
+    {
+      id: 'frayer-select', name: 'Multiplication Frayer Models - You Select Order', tag: 'You choose what to reveal', color: '#2b8a3e', icon: 'frayer', url: 'frayer-select.pptx', ppt: true,
+      blurb: 'Pick a multiplication fact, then reveal its number line, array, equal groups and repeated addition in any order you like.',
+      facts: ['PowerPoint download', 'Facts 2×2 to 9×9', 'Show it 4 ways'], f: ['class', 'math'], k: 'multiplication frayer model facts array number line equal groups repeated addition powerpoint ppt slides',
+      dir: `<div><h3>Directions for use</h3><ol><li>Click <b>Download</b>, open the file in PowerPoint and start the slide show.</li><li>Select a fact on the green slide.</li><li>Click on rectangles to see how the fact is modeled. You determine the order the models are revealed. <b>Note:</b> this only works when you download the file as a PPT.</li><li>Click on the yellow diamond to return to the “home slide”.</li></ol></div>`
+    },
+    {
+      id: 'frayer-set', name: 'Multiplication Frayer Models Set Order', tag: 'Models appear in order', color: '#5f3dc4', icon: 'frayer', url: 'frayer-set.pptx', ppt: true,
+      blurb: 'Pick a multiplication fact, then click the arrow to reveal its four models one at a time in a set order.',
+      facts: ['PowerPoint download', 'Facts 2×2 to 9×9', 'Show it 4 ways'], f: ['class', 'math'], k: 'multiplication frayer model facts array number line equal groups repeated addition powerpoint ppt slides',
+      dir: `<div><h3>Directions for use</h3><ol><li>Click <b>Download</b>, open the file in PowerPoint and start the slide show.</li><li>Select a fact on the green slide.</li><li>Click on the right arrow to see how the fact is modeled. The models are revealed in a set order.</li><li>Click on the yellow diamond to return to the “home slide”.</li></ol></div>`
+    },
   ];
 
   // Which resources are activities (everything else is a game).
-  const ACTIVITIES = new Set(['addend', 'popcorn', 'estimate', 'clawpick', 'countit', 'numline', 'changeone', 'vocab', 'buzzer']);
+  const ACTIVITIES = new Set(['addend', 'popcorn', 'estimate', 'clawpick', 'countit', 'numline', 'changeone', 'vocab', 'buzzer', 'frayer-select', 'frayer-set']);
   GAMES.forEach((g) => { g.kind = ACTIVITIES.has(g.id) ? 'activity' : 'game'; g.f.push(g.kind); });
+
+  function asDownload(a, g) {
+    a.removeAttribute('target');
+    a.setAttribute('download', g.name + '.pptx');
+    a.setAttribute('aria-label', 'Download ' + g.name);
+    a.classList.add('dl');
+  }
 
   // cards
   const grid = $('grid');
@@ -336,6 +356,11 @@
       <div class="actions"><a class="play" href="${g.url}" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
       <button class="dirlink" type="button" data-id="${g.id}">Directions</button>
       <a class="dl" href="${g.url}" download="${g.url}" data-id="${g.id}" aria-label="Download ${g.name}">Download</a></div>`;
+    if (g.ppt) {
+      c.querySelector('a.play').remove();
+      asDownload(c.querySelector('a.shot'), g);
+      c.querySelector('a.dl').setAttribute('download', g.name + '.pptx');
+    }
     grid.appendChild(c);
   });
   grid.addEventListener('click', (e) => { const b = e.target.closest('.dirlink'); if (b) openDir(b.dataset.id, b); });
@@ -372,6 +397,12 @@
     $('pTitle').textContent = `How to play ${g.name}`;
     $('pIcon').style.setProperty('--gc', g.color); $('pIcon').innerHTML = ICONS[g.icon];
     $('pBody').innerHTML = `<a class="shot" href="${g.url}" target="_blank" rel="noopener" aria-label="Play ${g.name}"><img src="${g.id}.jpg" alt="Screenshot of ${g.name}"></a>` + g.dir + `<div class="actions"><a class="play" href="${g.url}" target="_blank" rel="noopener">Play ${g.name} <span aria-hidden="true">↗</span></a><a class="dl" href="${g.url}" download="${g.url}" data-id="${g.id}">Download</a></div>`;
+    if (g.ppt) {
+      $('pTitle').textContent = g.name;
+      $('pBody').querySelector('a.play').remove();
+      asDownload($('pBody').querySelector('a.shot'), g);
+      $('pBody').querySelector('a.dl').setAttribute('download', g.name + '.pptx');
+    }
     $('scrim').hidden = false;
     $('pBody').scrollTop = 0; document.querySelector('.panel').scrollTop = 0;
     $('pClose').focus();
