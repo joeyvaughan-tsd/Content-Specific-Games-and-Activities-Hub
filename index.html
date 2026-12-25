@@ -163,6 +163,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const ICONS = {
+    wonder: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/><path d="M14 15 q0 -7 6.5 -7 q6.5 0 6.5 6 q0 4 -4 6 q-2.5 1.5 -2.5 5" fill="none" stroke="#1f3a5f" stroke-width="4" stroke-linecap="round"/><circle cx="20.5" cy="31" r="2.8" fill="#e8a020"/></svg>',
     frayer: '<svg viewBox="0 0 40 40"><g fill="#fff"><rect x="4" y="4" width="15" height="15" rx="2"/><rect x="21" y="4" width="15" height="15" rx="2"/><rect x="4" y="21" width="15" height="15" rx="2"/><rect x="21" y="21" width="15" height="15" rx="2"/></g><circle cx="20" cy="20" r="6" fill="#ffd34d"/></svg>',
     vmole: '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="35" rx="14" ry="4" fill="#3d2414"/><path d="M10 35 C10 23 14 18 20 18 C26 18 30 23 30 35 Z" fill="#9b6744"/><circle cx="16.5" cy="25" r="1.6" fill="#1d1410"/><circle cx="23.5" cy="25" r="1.6" fill="#1d1410"/><ellipse cx="20" cy="28.5" rx="2.6" ry="1.9" fill="#f28da0"/><rect x="6" y="5" width="28" height="11" rx="2.5" fill="#fff"/><text x="20" y="13.5" text-anchor="middle" font-family="Arial" font-weight="900" font-size="7.5" fill="#1d1410">word</text></svg>',
     mtug: '<svg viewBox="0 0 40 40"><path d="M3 21 H37" stroke="#c8935a" stroke-width="3.5" stroke-linecap="round"/><rect x="18" y="16" width="4" height="10" rx="1.5" fill="#FFD43B"/><circle cx="8" cy="11" r="3.2" fill="#fff"/><path d="M8 14 L10 21 L6 33 M10 21 L13 33" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="32" cy="11" r="3.2" fill="#fff"/><path d="M32 14 L30 21 L34 33 M30 21 L27 33" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
@@ -331,10 +332,17 @@
       facts: ['PowerPoint download', 'Facts 2×2 to 9×9', 'Show it 4 ways'], f: ['class', 'math'], k: 'multiplication frayer model facts array number line equal groups repeated addition powerpoint ppt slides',
       dir: `<div><h3>Directions for use</h3><ol><li>Click <b>Download</b>, open the file in PowerPoint and start the slide show.</li><li>Select a fact on the green slide.</li><li>Click on the right arrow to see how the fact is modeled. The models are revealed in a set order.</li><li>Click on the yellow diamond to return to the “home slide”.</li></ol></div>`
     },
+    {
+      id: 'numberless', name: 'Numberless Word Problems Grades 4-5', tag: 'Notice, wonder, then solve', color: '#1f3a5f', icon: 'wonder', url: 'https://docs.google.com/presentation/d/1lPrPy_aqaeMafpddSbtnmtIaG5WEPVJSO8vkmFg3zyQ/present', file: 'numberless.pptx',
+      blurb: '20 picture problems. Students notice and wonder, talk about a story with no numbers, then add the numbers, solve, and compare with a worked solution.',
+      facts: ['Whole class', '20 problems', 'Grades 4–5'], f: ['class', 'math'], k: 'numberless word problems notice wonder story problem solving multiplication division fractions decimals measurement area perimeter volume angles google slides powerpoint',
+      dir: `<div><h3>Set up</h3><ol><li>Click <b>Play</b> to open the slide show in your browser. Press <kbd>Space</kbd> or the arrow keys to move through it.</li><li>To use it without the internet, click <b>Download</b> and open the file in PowerPoint.</li><li>Teacher notes for each slide are in the speaker notes.</li></ol></div>
+        <div><h3>Each problem has 4 slides</h3><ol><li><b>Picture:</b> What do you notice? What do you wonder? Give quiet think time, then collect ideas.</li><li><b>Story:</b> Read it aloud. There are no numbers on purpose. Discuss, then ask students to suggest numbers that make sense.</li><li><b>Numbers:</b> Students solve alone or with a partner and show their thinking.</li><li><b>Solution:</b> Invite students to share their strategies before revealing this one. The speaker notes include an extension question.</li></ol></div>`
+    },
   ];
 
   // Which resources are activities (everything else is a game).
-  const ACTIVITIES = new Set(['addend', 'popcorn', 'estimate', 'clawpick', 'countit', 'numline', 'changeone', 'vocab', 'buzzer', 'frayer-select', 'frayer-set']);
+  const ACTIVITIES = new Set(['addend', 'popcorn', 'estimate', 'clawpick', 'countit', 'numline', 'changeone', 'vocab', 'buzzer', 'frayer-select', 'frayer-set', 'numberless']);
   GAMES.forEach((g) => { g.kind = ACTIVITIES.has(g.id) ? 'activity' : 'game'; g.f.push(g.kind); });
 
   function asDownload(a, g) {
@@ -360,6 +368,10 @@
       c.querySelector('a.play').remove();
       asDownload(c.querySelector('a.shot'), g);
       c.querySelector('a.dl').setAttribute('download', g.name + '.pptx');
+    }
+    if (g.file) {
+      const d = c.querySelector('a.dl');
+      d.setAttribute('href', g.file); d.setAttribute('download', g.name + '.pptx');
     }
     grid.appendChild(c);
   });
@@ -402,6 +414,10 @@
       $('pBody').querySelector('a.play').remove();
       asDownload($('pBody').querySelector('a.shot'), g);
       $('pBody').querySelector('a.dl').setAttribute('download', g.name + '.pptx');
+    }
+    if (g.file) {
+      const d = $('pBody').querySelector('a.dl');
+      d.setAttribute('href', g.file); d.setAttribute('download', g.name + '.pptx');
     }
     $('scrim').hidden = false;
     $('pBody').scrollTop = 0; document.querySelector('.panel').scrollTop = 0;
